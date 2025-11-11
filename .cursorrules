@@ -1,0 +1,177 @@
+# Robi - AI Family Chore Helper
+
+## Project Overview
+Robi is an AI-powered family chore management app that transforms household tasks into fun adventures for kids. The app uses positive reinforcement and motivation to make chores enjoyable.
+
+## Tech Stack
+- **Framework**: Next.js 16 (App Router)
+- **React**: v19.2.0
+- **TypeScript**: v5
+- **Styling**: Tailwind CSS v4
+- **UI Components**: shadcn/ui with Radix UI primitives
+- **Icons**: lucide-react
+- **Fonts**: Geist Sans, Geist Mono, Poppins (Google Fonts)
+- **Utilities**: clsx, tailwind-merge, class-variance-authority
+
+## Code Style & Conventions
+
+### TypeScript & React
+- Use TypeScript for all files
+- Prefer functional components over class components
+- Use named exports for components (e.g., `export const ComponentName`)
+- Use `type` over `interface` for props definitions when possible
+- Always include proper TypeScript types for props and function parameters
+
+### Component Structure
+```typescript
+// Example component structure
+import { Button } from "@/components/ui/button";
+import { Icon } from "lucide-react";
+
+type ComponentProps = {
+  title: string;
+  description?: string;
+};
+
+export const ComponentName = ({ title, description }: ComponentProps) => {
+  return (
+    <section className="py-20">
+      {/* Component content */}
+    </section>
+  );
+};
+```
+
+### File Organization
+- **Pages**: Place in `app/` directory following Next.js App Router conventions
+- **Components**: 
+  - Feature/section components go in `app/components/`
+  - Reusable UI components go in `components/ui/`
+- Use PascalCase for component files (e.g., `Hero.tsx`, `CTA.tsx`)
+- Keep related components close to where they're used
+
+### Import Paths
+- Use `@/` alias for absolute imports (e.g., `@/components/ui/button`)
+- Group imports: external packages first, then internal components, then utilities
+
+### Naming Conventions
+- **Components**: PascalCase (e.g., `Hero`, `CTA`, `HowItWorks`)
+- **Files**: Match component name (e.g., `Hero.tsx` for `Hero` component)
+- **Variables/Functions**: camelCase
+- **Constants**: camelCase or UPPER_SNAKE_CASE for true constants
+
+## Styling Guidelines
+
+### Color Palette - "Sunset Serenity"
+Custom colors available:
+- `california` - Orange (30 100% 50%) - Primary brand color
+- `azure` - Blue (207 100% 50%) - Secondary brand color
+- `purple` - Purple (280 92% 36%) - Accent color
+- `supernova` - Yellow (48 100% 50%) - Highlight color
+
+### Custom Gradient Classes
+Use these predefined gradient utilities:
+- `gradient-hero` - California to Azure gradient
+- `gradient-secondary` - Purple to Supernova gradient
+- `text-gradient` - Multi-color text gradient (California → Azure → Purple)
+
+### Tailwind Usage
+- Use Tailwind utility classes for styling
+- Follow mobile-first responsive design (use `md:`, `lg:` breakpoints)
+- Use semantic color tokens (e.g., `text-foreground`, `bg-background`, `border-border`)
+- Leverage shadcn/ui's design tokens for consistency
+- Use `cn()` utility from `@/lib/utils` for conditional classes
+
+### Custom CSS
+- Custom animations and utilities are defined in `app/globals.css`
+- Available animations: `float`, `accordion-down`, `accordion-up`, `bounce-slow`
+- Use hover effects with transitions for interactive elements
+
+## Component Patterns
+
+### Sections
+- Wrap main sections in `<section>` with consistent padding (typically `py-20`)
+- Use `container mx-auto px-4` for content wrapper
+- Include relative positioning for background effects
+- Example:
+```typescript
+<section className="py-20 relative overflow-hidden">
+  <div className="container mx-auto px-4">
+    {/* Content */}
+  </div>
+</section>
+```
+
+### Cards & Visual Hierarchy
+- Use shadcn/ui Card components for content containers
+- Add subtle borders and shadows for depth
+- Use gradients sparingly for emphasis and CTAs
+
+### Buttons
+- Use shadcn/ui Button component with variants
+- Add hover effects and transitions for interactivity
+- Include icons from lucide-react for visual enhancement
+- Use `group` class for parent-child hover effects
+
+### Icons
+- Import from lucide-react
+- Standard size: `w-5 h-5` or `w-6 h-6`
+- Add transitions for interactive icons (e.g., arrow movements)
+
+## Accessibility
+- Include proper semantic HTML elements
+- Use descriptive alt text for images
+- Ensure proper color contrast
+- Include keyboard navigation support
+- Use ARIA labels where appropriate
+
+## Performance
+- Optimize images (use Next.js Image component when appropriate)
+- Implement code splitting via dynamic imports for large components
+- Keep client components minimal (prefer Server Components by default)
+- Use React 19's concurrent features when beneficial
+
+## Best Practices
+1. **Server Components First**: Default to Server Components unless client interactivity is needed
+2. **Type Safety**: Always provide proper TypeScript types
+3. **Responsive Design**: Design mobile-first, enhance for larger screens
+4. **Consistent Spacing**: Use Tailwind spacing scale (4, 8, 12, 16, 20, etc.)
+5. **Reusability**: Extract repeated patterns into reusable components
+6. **Clean Code**: Keep components focused and single-purpose
+7. **Comments**: Add comments for complex logic, but prefer self-documenting code
+8. **Error Handling**: Include proper error boundaries and loading states
+
+## Metadata & SEO
+- Include proper metadata in layout.tsx and page.tsx files
+- Use descriptive titles and descriptions
+- Optimize for family/parenting-related keywords
+
+## Brand Voice & Tone
+When writing copy or suggesting content:
+- **Positive & Encouraging**: Focus on making chores fun, not punitive
+- **Family-Friendly**: Language appropriate for parents and children
+- **Motivational**: Emphasize rewards, achievement, and positive reinforcement
+- **Simple & Clear**: Easy to understand for all family members
+- **Playful but Professional**: Balance fun with credibility
+
+## Development Workflow
+- Run `npm run dev` for local development
+- Run `npm run build` to test production build
+- Run `npm run lint` to check for linting errors
+- Test on multiple screen sizes before committing
+- Keep components modular and testable
+
+## Common Commands
+```bash
+npm run dev          # Start development server
+npm run build        # Create production build
+npm run start        # Start production server
+npm run lint         # Run ESLint
+```
+
+## Notes
+- This is a marketing/landing page focused app with a chat interface
+- Primary target audience: Parents with children aged 5-12
+- Key value proposition: Transform chores from struggles into fun adventures
+- Focus on clean, modern, approachable design that appeals to parents
+
